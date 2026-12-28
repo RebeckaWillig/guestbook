@@ -93,6 +93,7 @@ function renderEntries(entryList: Entry[] = getEntries()): void {
   entryListElement.replaceChildren();
 
   emptyState.hidden = entryList.length != 0;
+  emptyState.textContent = getEntries().length > 0 ? "No messages match your search" : "No messages yet. Be the first to say hello!";
 
   entryList.forEach((entry) => {
     const entryElement = createEntry(entry);
