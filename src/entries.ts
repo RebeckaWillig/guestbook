@@ -1,5 +1,6 @@
 import type { Entry } from "./types.js";
 import { saveEntries } from "./storage.js";
+import { renderApp } from "./render.js";
 
 
 const entries: Entry[] = [];
@@ -56,6 +57,13 @@ export function removeEntry(id: string): void {
 
   entries.splice(index, 1);
   saveEntries(entries);
+}
+
+
+export function clearEntries(): void {
+  entries.length = 0;
+  saveEntries(entries);
+  renderApp();
 }
 
 

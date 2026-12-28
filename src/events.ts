@@ -1,4 +1,4 @@
-import { validateEntry, addEntry } from "./entries.js";
+import { validateEntry, addEntry, clearEntries } from "./entries.js";
 import { showFormError, renderApp } from "./render.js";
 
 
@@ -51,6 +51,16 @@ function setElementListener<T extends HTMLInputElement | HTMLSelectElement>(sele
 function initializeToolbarEvents(): void {
   setElementListener<HTMLInputElement>("#entry-search", "input");
   setElementListener<HTMLSelectElement>("#sort-order", "change");
+
+  const clearButton = document.querySelector("#clear-entries");
+  if (clearButton) {
+    clearButton.addEventListener("click", () => {
+      if (confirm("Are you sure you want to delete all message entries?")) {
+        clearEntries();
+        renderApp();
+      }
+    })
+  }
 }
 
 
