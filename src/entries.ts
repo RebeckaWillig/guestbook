@@ -42,3 +42,15 @@ export function addEntry(author: string, message: string): Entry | undefined {
   entries.push(entry);
   return entry;
 }
+
+
+export function removeEntry(id: string): void {
+  const index = entries.findIndex((entry) => entry.id === id);
+
+  if (index ===-1) {
+    return;
+  }
+
+  const removedEntry = entries[index];
+  entries.splice(index, 1);
+}

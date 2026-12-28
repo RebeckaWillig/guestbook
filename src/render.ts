@@ -1,5 +1,5 @@
 import type { Entry } from "./types.js";
-import { getEntries } from "./entries.js";
+import { getEntries, removeEntry } from "./entries.js";
 
 
 export function showFormError(message: string): void {
@@ -40,7 +40,8 @@ function createEntry(entry: Entry): HTMLLIElement {
   deleteButton.textContent = "Delete";
   deleteButton.addEventListener("click", () => {
     if (confirm("Are you sure you want to delete this entry?")) {
-      console.log("delete");
+      removeEntry(entry.id);
+      renderApp();
     }
   });
 
