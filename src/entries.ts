@@ -9,7 +9,7 @@ export function getEntries(): Entry[] {
 }
 
 
-function validateEntry(trimmedAuthor: string, trimmedMessage: string): string | null {
+export function validateEntry(trimmedAuthor: string, trimmedMessage: string): string | null {
   if (trimmedAuthor === "") {
     return "Name cannot be empty.";
   }

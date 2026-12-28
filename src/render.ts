@@ -2,6 +2,15 @@ import type { Entry } from "./types.js";
 import { getEntries } from "./entries.js";
 
 
+export function showFormError(message: string): void {
+  const errorElement = document.querySelector("#form-error");
+
+  if (errorElement) {
+    errorElement.textContent = message;
+  }
+}
+
+
 function createEntry(entry: Entry): HTMLLIElement {
   const entryElement = document.createElement("li");
   entryElement.classList.add("entry");
