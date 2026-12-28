@@ -1,5 +1,5 @@
 import type { Entry } from "./types.js";
-import { getEntries, removeEntry, getEntriesSortedByTime, getEntriesSortedByAuthor } from "./entries.js";
+import { getEntries, removeEntry, searchForEntries, getEntriesSortedByTime, getEntriesSortedByAuthor } from "./entries.js";
 
 
 export function showFormError(message: string): void {
@@ -58,11 +58,13 @@ function createEntry(entry: Entry): HTMLLIElement {
 
 
 function getVisibleEntries(): Entry[] {
+  const searchInput = document.querySelector<HTMLInputElement>("#entry-search");
   const sortOrder = document.querySelector<HTMLSelectElement>("#sort-order");
 
+  const query = searchInput?.value ?? "";
   const sort = sortOrder?.value ?? "default";
 
-  let visibleEntries = getEntries();
+  let visibleEntries = searchForEntries(query);
 
   switch (sort) {
     case "newest-first":

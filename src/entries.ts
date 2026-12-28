@@ -60,6 +60,15 @@ export function removeEntry(id: string): void {
 
 
 // Sort and search functions
+export function searchForEntries(query: string): Entry[] {
+  const searchQuery = query.toLowerCase();
+
+  return entries.filter(
+    (entry) => entry.author.toLowerCase().includes(searchQuery) || entry.message.toLowerCase().includes(searchQuery)
+  );
+}
+
+
 export function getEntriesSortedByTime(entryList: Entry[] = entries, newestFirst: boolean): Entry[] {
   if (newestFirst) {
     return entryList.toSorted(

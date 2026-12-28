@@ -49,6 +49,7 @@ function setElementListener<T extends HTMLInputElement | HTMLSelectElement>(sele
 
 
 function initializeToolbarEvents(): void {
+  setElementListener<HTMLInputElement>("#entry-search", "input");
   setElementListener<HTMLSelectElement>("#sort-order", "change");
 }
 
