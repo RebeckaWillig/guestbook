@@ -1,4 +1,5 @@
 import type { Entry } from "./types.js";
+import { saveEntries } from "./storage.js";
 
 
 const entries: Entry[] = [];
@@ -40,6 +41,7 @@ export function addEntry(author: string, message: string): Entry | undefined {
   };
 
   entries.push(entry);
+  saveEntries(entries);
   return entry;
 }
 
@@ -47,10 +49,16 @@ export function addEntry(author: string, message: string): Entry | undefined {
 export function removeEntry(id: string): void {
   const index = entries.findIndex((entry) => entry.id === id);
 
-  if (index ===-1) {
+  if (index === -1) {
     return;
   }
 
-  const removedEntry = entries[index];
   entries.splice(index, 1);
+  saveEntries(entries);
+}
+
+
+export function initializeEntries(initialEntries: Entry[]): void {
+  entries.length = 0;
+  entries.push(...initialEntries);
 }
