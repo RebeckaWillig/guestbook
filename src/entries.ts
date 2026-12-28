@@ -10,6 +10,7 @@ export function getEntries(): Entry[] {
 }
 
 
+// Entry functions
 export function validateEntry(trimmedAuthor: string, trimmedMessage: string): string | null {
   if (trimmedAuthor === "") {
     return "Name cannot be empty.";
@@ -55,6 +56,27 @@ export function removeEntry(id: string): void {
 
   entries.splice(index, 1);
   saveEntries(entries);
+}
+
+
+// Sort and search functions
+export function getEntriesSortedByTime(entryList: Entry[] = entries, newestFirst: boolean): Entry[] {
+  if (newestFirst) {
+    return entryList.toSorted(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+  } else {
+    return entryList.toSorted(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
+  }
+}
+
+
+export function getEntriesSortedByAuthor(entryList: Entry[] = entries) {
+  return entryList.toSorted(
+    (a, b) => a.author.localeCompare(b.author)
+  );
 }
 
 

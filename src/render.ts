@@ -1,5 +1,5 @@
 import type { Entry } from "./types.js";
-import { getEntries, removeEntry } from "./entries.js";
+import { getEntries, removeEntry, getEntriesSortedByTime, getEntriesSortedByAuthor } from "./entries.js";
 
 
 export function showFormError(message: string): void {
@@ -57,6 +57,29 @@ function createEntry(entry: Entry): HTMLLIElement {
 }
 
 
+function getVisibleEntries(): Entry[] {
+  const sortOrder = document.querySelector<HTMLSelectElement>("#sort-order");
+
+  const sort = sortOrder?.value ?? "default";
+
+  let visibleEntries = getEntries();
+
+  switch (sort) {
+    case "newest-first":
+      visibleEntries = getEntriesSortedByTime(visibleEntries, true);
+      break;
+    case "oldest-first":
+      visibleEntries = getEntriesSortedByTime(visibleEntries, false);
+      break;
+    case "author":
+      visibleEntries = getEntriesSortedByAuthor(visibleEntries);
+      break;
+  }
+
+  return visibleEntries;
+}
+
+
 function renderEntries(entryList: Entry[] = getEntries()): void {
   const entryListElement = document.querySelector("#entry-list");
   const emptyState = document.querySelector<HTMLElement>("#empty-state");
@@ -88,6 +111,6 @@ function renderStatistics(): void {
 
 
 export function renderApp(): void {
-  renderEntries();
+  renderEntries(getVisibleEntries());
   renderStatistics();
 }

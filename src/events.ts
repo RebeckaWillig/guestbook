@@ -35,6 +35,25 @@ function initializeFormEvents(): void {
   }
 }
 
+
+function setElementListener<T extends HTMLInputElement | HTMLSelectElement>(selector: string, listener: "input" | "change"): void {
+  const element = document.querySelector<T>(selector);
+
+  if (element) {
+    element.disabled = false;
+    element.addEventListener(listener, () => {
+      renderApp();
+    });
+  }
+}
+
+
+function initializeToolbarEvents(): void {
+  setElementListener<HTMLSelectElement>("#sort-order", "change");
+}
+
+
 export function initializeEvents(): void {
   initializeFormEvents();
+  initializeToolbarEvents();
 }
