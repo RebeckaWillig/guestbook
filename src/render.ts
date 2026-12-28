@@ -76,6 +76,18 @@ function renderEntries(entryList: Entry[] = getEntries()): void {
 }
 
 
+function renderStatistics(): void {
+  const totalEntries: number = getEntries().length;
+  
+  const entryCount = document.querySelector("#entry-count");
+
+  if (entryCount) {
+    entryCount.textContent = String(totalEntries);
+  }
+}
+
+
 export function renderApp(): void {
   renderEntries();
+  renderStatistics();
 }
