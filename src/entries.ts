@@ -49,6 +49,11 @@ export function addEntry(author: string, message: string): Entry | undefined {
 }
 
 
+export function getEntryById(id: string): Entry | undefined {
+  return entries.find((entry) => entry.id === id);
+}
+
+
 export function likeEntry(id: string): void {
   const index = entries.findIndex((entry) => entry.id === id);
 
@@ -57,6 +62,29 @@ export function likeEntry(id: string): void {
   }
 
   entries[index].likes += 1;
+  saveEntries(entries);
+}
+
+
+export function updateEntry(id: string, author: string, message: string): void {
+  const entry = getEntryById(id);
+
+  if (!entry) {
+    return;
+  }
+
+  const trimmedAuthor = author.trim();
+  const trimmedMessage = message.trim();
+  const validationError = validateEntry(trimmedAuthor, trimmedMessage);
+
+  if (validationError !== null) {
+    console.log(validationError);
+    return;
+  }
+
+  entry.author = trimmedAuthor;
+  entry.message = trimmedMessage;
+
   saveEntries(entries);
 }
 

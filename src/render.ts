@@ -2,11 +2,63 @@ import type { Entry } from "./types.js";
 import { getEntries, likeEntry, removeEntry, searchForEntries, getEntriesSortedByTime, getEntriesSortedByAuthor} from "./entries.js";
 
 
+let editingEntryId: string | null = null;
+
+
+export function getEditingEntryId(): string | null {
+  return editingEntryId;
+}
+
+
 export function showFormError(message: string): void {
   const errorElement = document.querySelector("#form-error");
 
   if (errorElement) {
     errorElement.textContent = message;
+  }
+}
+
+
+export function showEditFormError(message: string): void {
+  const errorElement = document.querySelector("#edit-form-error");
+
+  if (errorElement) {
+    errorElement.textContent = message;
+  }
+}
+
+
+function openEditForm(entry: Entry): void {
+  const formDialog = document.querySelector<HTMLDialogElement>("#edit-form-dialog");
+  const form = document.querySelector<HTMLFormElement>("#edit-form");
+  const authorInput = document.querySelector<HTMLFormElement>("#edit-name");
+  const messageInput = document.querySelector<HTMLFormElement>("#edit-message");
+  const characterCount = document.querySelector("#edit-character-count");
+
+  if(!(formDialog && form && authorInput && messageInput && characterCount)) {
+    return;
+  }
+
+  form.reset();
+  showEditFormError("");
+
+  editingEntryId = entry.id;
+  authorInput.value = entry.author;
+  messageInput.value = entry.message;
+
+  formDialog.showModal();
+}
+
+
+export function closeEditForm(): void {
+  const formDialog = document.querySelector<HTMLDialogElement>("#edit-form-dialog");
+  const form = document.querySelector<HTMLFormElement>("#edit-form");
+
+  if (formDialog && form) {
+    form.reset();
+    showEditFormError("");
+    formDialog.close();
+    editingEntryId = null;
   }
 }
 
@@ -61,6 +113,14 @@ function createEntry(entry: Entry): HTMLLIElement {
     renderApp();
   });
 
+  const editButton = document.createElement("button");
+  editButton.classList.add("button", "button-danger");
+  editButton.type = "button";
+  editButton.textContent = "Edit";
+  editButton.addEventListener("click", () => {
+    openEditForm(entry);
+  });
+
   const deleteButton = document.createElement("button");
   deleteButton.classList.add("button", "button-danger");
   deleteButton.type = "button";
@@ -72,7 +132,7 @@ function createEntry(entry: Entry): HTMLLIElement {
     }
   });
 
-  actions.append(likeButton, deleteButton);
+  actions.append(likeButton, editButton, deleteButton);
   header.append(headerContent, actions);
 
   // Message

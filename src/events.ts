@@ -1,5 +1,5 @@
-import { validateEntry, addEntry, clearEntries } from "./entries.js";
-import { showFormError, renderApp } from "./render.js";
+import { validateEntry, addEntry, updateEntry, clearEntries, getEntryById } from "./entries.js";
+import { showFormError, showEditFormError, getEditingEntryId, closeEditForm, renderApp } from "./render.js";
 
 
 function initializeFormEvents(): void {
@@ -42,6 +42,57 @@ function initializeFormEvents(): void {
 }
 
 
+function initializeEditFormEvents(): void {
+  const form = document.querySelector<HTMLFormElement>("#edit-form");
+  const authorInput = document.querySelector<HTMLFormElement>("#edit-name");
+  const messageInput = document.querySelector<HTMLFormElement>("#edit-message");
+  const characterCount = document.querySelector("#edit-character-count");
+  const cancelButton = document.querySelector<HTMLButtonElement>("#edit-cancel-button");
+
+  if (cancelButton) {
+    cancelButton.addEventListener("click", closeEditForm);
+  }
+
+  if (form && authorInput && messageInput && characterCount) {
+    messageInput.addEventListener("input", () => {
+      characterCount.textContent = messageInput.value.length;
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      showEditFormError("");
+
+      const author = authorInput.value.trim();
+      const message = messageInput.value.trim();
+
+      const validationError = validateEntry(author, message);
+      if (validationError !== null) {
+        showEditFormError(validationError);
+        return;
+      }
+
+      const editingEntryId = getEditingEntryId();
+
+      if (editingEntryId !== null) {
+        const editingEntry = getEntryById(editingEntryId);
+        if (!editingEntry) {
+          showEditFormError("Entry not found");
+          return;
+        }
+        updateEntry(editingEntryId, author, message);
+      } else {
+        showEditFormError("Entry not found");
+        return;
+      }
+
+      renderApp();
+      closeEditForm();
+    });
+  }
+}
+
+
 function setElementListener<T extends HTMLInputElement | HTMLSelectElement>(selector: string, listener: "input" | "change"): void {
   const element = document.querySelector<T>(selector);
 
@@ -72,5 +123,6 @@ function initializeToolbarEvents(): void {
 
 export function initializeEvents(): void {
   initializeFormEvents();
+  initializeEditFormEvents();
   initializeToolbarEvents();
 }
