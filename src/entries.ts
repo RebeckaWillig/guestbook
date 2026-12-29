@@ -39,12 +39,25 @@ export function addEntry(author: string, message: string): Entry | undefined {
     id: crypto.randomUUID(),
     author: trimmedAuthor,
     message: trimmedMessage,
+    likes: 0,
     createdAt: new Date().toISOString()
   };
 
   entries.push(entry);
   saveEntries(entries);
   return entry;
+}
+
+
+export function likeEntry(id: string): void {
+  const index = entries.findIndex((entry) => entry.id === id);
+
+  if (index === -1) {
+    return;
+  }
+
+  entries[index].likes += 1;
+  saveEntries(entries);
 }
 
 

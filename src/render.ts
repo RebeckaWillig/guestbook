@@ -1,5 +1,5 @@
 import type { Entry } from "./types.js";
-import { getEntries, removeEntry, searchForEntries, getEntriesSortedByTime, getEntriesSortedByAuthor } from "./entries.js";
+import { getEntries, likeEntry, removeEntry, searchForEntries, getEntriesSortedByTime, getEntriesSortedByAuthor} from "./entries.js";
 
 
 export function showFormError(message: string): void {
@@ -33,7 +33,18 @@ function createEntry(entry: Entry): HTMLLIElement {
 
   headerContent.append(author, date);
 
-  // -delete button-
+  // -action buttons-
+  const actions = document.createElement("div");
+
+  const likeButton = document.createElement("button");
+  likeButton.classList.add("button", "button-danger");
+  likeButton.type = "button";
+  likeButton.textContent = "Like";
+  likeButton.addEventListener("click", () => {
+    likeEntry(entry.id);
+    renderApp();
+  });
+
   const deleteButton = document.createElement("button");
   deleteButton.classList.add("button", "button-danger");
   deleteButton.type = "button";
@@ -45,14 +56,20 @@ function createEntry(entry: Entry): HTMLLIElement {
     }
   });
 
-  header.append(headerContent, deleteButton);
+  actions.append(likeButton, deleteButton);
+  header.append(headerContent, actions);
 
   // Message
   const message = document.createElement("p");
   message.classList.add("entry-message");
   message.textContent = entry.message;
 
-  entryElement.append(header, message);
+  // Like count
+  const likeCount = document.createElement("p");
+  likeCount.classList.add("count");
+  likeCount.textContent = `${String(entry.likes)} likes`;
+
+  entryElement.append(header, message, likeCount);
   return entryElement;
 }
 
