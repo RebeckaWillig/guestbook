@@ -6,8 +6,13 @@ function initializeFormEvents(): void {
   const form = document.querySelector<HTMLFormElement>("#guestbook-form");
   const authorInput = document.querySelector<HTMLFormElement>("#name");
   const messageInput = document.querySelector<HTMLFormElement>("#message");
+  const characterCount = document.querySelector("#character-count");
 
-  if (form && authorInput && messageInput) {
+  if (form && authorInput && messageInput && characterCount) {
+    messageInput.addEventListener("input", () => {
+      characterCount.textContent = messageInput.value.length;
+    });
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
 
@@ -31,7 +36,8 @@ function initializeFormEvents(): void {
       renderApp();
       authorInput.value = "";
       messageInput.value = "";
-    })
+      characterCount.textContent = "0";
+    });
   }
 }
 
