@@ -11,6 +11,18 @@ export function showFormError(message: string): void {
 }
 
 
+function getInitials(str: string): string {
+  const words = str.split(/\s+/);
+  let initials = "";
+
+  for (const word of words) {
+    initials += (word[0]);
+  }
+
+  return initials;
+}
+
+
 function createEntry(entry: Entry): HTMLLIElement {
   const entryElement = document.createElement("li");
   entryElement.classList.add("entry");
@@ -22,6 +34,10 @@ function createEntry(entry: Entry): HTMLLIElement {
   // -header content-
   const headerContent = document.createElement("div");
 
+  const avatar = document.createElement("span");
+  avatar.classList.add("entry-avatar");
+  avatar.textContent = getInitials(entry.author);
+
   const author = document.createElement("h3");
   author.classList.add("entry-author");
   author.textContent = entry.author;
@@ -31,7 +47,7 @@ function createEntry(entry: Entry): HTMLLIElement {
   date.dateTime = entry.createdAt;
   date.textContent = new Date(entry.createdAt).toLocaleDateString("sv-SE");
 
-  headerContent.append(author, date);
+  headerContent.append(avatar, author, date);
 
   // -action buttons-
   const actions = document.createElement("div");
