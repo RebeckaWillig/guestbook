@@ -138,6 +138,17 @@ textarea {
   background: #194632;
 }
 
+.button-secondary {
+  color: #202b30;
+  background: white;
+  border-color: #9cabb1;
+  font-size: 0.875rem;
+}
+
+.button-secondary:hover {
+  background: #ececec;
+}
+
 .button-danger {
   color: #a32119;
   background: white;
@@ -190,6 +201,11 @@ textarea {
 
 .entry-list:not(:empty) {
   margin-block-start: 1rem;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .entry-author {

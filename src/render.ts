@@ -103,9 +103,10 @@ function createEntry(entry: Entry): HTMLLIElement {
 
   // -action buttons-
   const actions = document.createElement("div");
+  actions.classList.add("entry-actions");
 
   const likeButton = document.createElement("button");
-  likeButton.classList.add("button", "button-danger");
+  likeButton.classList.add("button", "button-secondary");
   likeButton.type = "button";
   likeButton.textContent = "Like";
   likeButton.addEventListener("click", () => {
@@ -114,7 +115,7 @@ function createEntry(entry: Entry): HTMLLIElement {
   });
 
   const editButton = document.createElement("button");
-  editButton.classList.add("button", "button-danger");
+  editButton.classList.add("button", "button-secondary");
   editButton.type = "button";
   editButton.textContent = "Edit";
   editButton.addEventListener("click", () => {
