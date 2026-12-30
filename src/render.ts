@@ -45,6 +45,7 @@ function openEditForm(entry: Entry): void {
   editingEntryId = entry.id;
   authorInput.value = entry.author;
   messageInput.value = entry.message;
+  characterCount.textContent = String(entry.message.length);
 
   formDialog.showModal();
 }
